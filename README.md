@@ -1,0 +1,54 @@
+# VegaCore — AI accelerator research
+
+**Goal:** Investigate whether a compact external AI inference accelerator could reduce
+the memory, cost and power required for useful generative workloads on ordinary laptops.
+
+## Status: Stage 0, analytical simulator (not a chip)
+
+The prototype models parameter storage, a simplified attention workspace, compute and
+data transfer. It has not generated a video, loaded a model or measured physical
+hardware. Its estimates are not evidence of superiority over a GPU, FPGA, or existing
+NPU. All values in the example are explicitly hypothetical; the 5-billion parameter
+scenario is an illustrative transformer workload, not an implementation or precise
+profiling of a named model.
+
+## Run locally (Python 3.10+; no dependencies)
+
+```sh
+python -m unittest discover -s tests -v
+python simulator.py --config examples/assumptions.json --output results.json
+```
+
+The CLI prints a JSON comparison of 16-, 8- and 4-bit parameter storage, dense
+versus tiled attention workspace, and resident versus streaming weights.
+
+## Example findings — analytical, not measured
+
+Under the hypothetical 8 GB device, 0.8 GB/s effective host link, and illustrative
+5B parameter workload (30 denoising steps):
+
+| Weight bits | Storage mode | Estimated peak modeled device bytes | Host transfer | Optimistic model time floor |
+|---|---|---:|---:|---:|
+| 16 | Resident | 10.113 GB | 10.01 GB | Does not fit |
+| 16 | Stream | 0.447 GB | 300.01 GB | 375.01 s |
+| 8 | Resident | 5.113 GB | 5.01 GB | 66.08 s |
+| 4 | Resident | 2.613 GB | 2.51 GB | 66.08 s |
+
+All rows use tiled attention, decimal GB, and fixed assumed compute throughput.
+The 4-bit row does **not** establish visual quality or compute speedup: quantization
+overhead, actual activations, metadata, scheduling and hardware utilization are unknown.
+The modeled time is an optimistic floor for the included work, not a full generation
+latency estimate; separate serial estimate is not a rigorous upper bound.
+
+## Research milestones
+
+1. Validate assumptions using real, license-compatible open model operator shapes and
+   profiling evidence; verify laptop hardware and USB speed without modifying it.
+2. Compare equal-quality reference inference with reduced precision and different
+   data-movement strategies. Record RAM/VRAM, time, errors, and output quality.
+3. Only after measurable improvement, explore a small RTL/FPGA kernel and independent
+   review. No hardware purchase without explicit authorization and funding.
+4. Pursue a VLSI lab collaboration and prototype grant only after prior-art and IP
+   review; do not claim a prototype or guaranteed financing based on estimates.
+
+See [research protocol](docs/RESEARCH.md) for methodology, prior art, and next gates.

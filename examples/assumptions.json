@@ -1,0 +1,4 @@
+{
+  "workload": {"parameters": 5000000000, "tokens": 2048, "hidden": 3072, "layers": 30, "steps": 30, "weight_bits": 16, "activation_bytes": 2, "live_activation_buffers": 8, "heads": 24, "attention_tile": 128, "output_bytes": 10000000},
+  "device": {"name": "hypothetical 8GB USB accelerator", "memory_gb": 8, "memory_gbps": 40, "usb_gbps": 0.8, "compute_tops": 20, "compute_utilization": 0.5, "power_w": 12}
+}

@@ -3,7 +3,9 @@
 **Goal:** Investigate whether a compact external AI inference accelerator could reduce
 the memory, cost and power required for useful generative workloads on ordinary laptops.
 
-## Status: Stage 4 measured memory optimization (software research, not a chip)
+## Status: Stage 5 analytical 70B feasibility (software research, not a chip)
+
+[Stage 5 70B feasibility](benchmarks/STAGE5.md): 171 modeled scenarios using a dense 70.55B architecture. With an 8 GiB laptop and hypothetical 8 GiB USB accelerator, Q4 is not resident and has an optimistic 46.59 s/token floor at 0.8 GB/s. Stage 4 embedding optimization does not eliminate model weight storage. These are analytical estimates, not actual 70B inference.
 
 [Stage 4 benchmark and live demo](benchmarks/STAGE4.md): remove the redundant FP32 embedding copy in the pinned native Q8 engine. Peak process RSS falls from 111.8 to 49.3 MiB (55.9% lower) with bit-for-bit identical logits on 768 predictions. Reverse-order replication confirms memory and exact output parity. Speed varies by run. No hardware or video capability is demonstrated.
 

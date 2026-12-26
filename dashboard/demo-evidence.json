@@ -1,0 +1,121 @@
+[
+  {
+    "id": 3,
+    "created": "2026-12-26T18:55:01.890143+00:00",
+    "model": "70b",
+    "prompt": "Can you run this?",
+    "status": "blocked_no_weights",
+    "result": {
+      "status": "blocked_no_weights",
+      "kind": "simulation",
+      "model": "Llama 3.3 70B shape",
+      "actual_inference": false,
+      "scenario": {
+        "format": "Q4_group32",
+        "context": 4096,
+        "host_gib": 8.0,
+        "device_gib": 8.0,
+        "lazy_embedding": true,
+        "link_GBps": 0.8,
+        "ssd_GBps": 1.5,
+        "fixed_bytes": 2415919104,
+        "weights_bytes": 44100517888,
+        "kv_bytes": 1342177280,
+        "full_resident_fits": false,
+        "compute_cached_bytes": 6174015488,
+        "host_cached_bytes": 5368709120,
+        "disk_bytes_per_token": 31901127680,
+        "link_bytes_per_token": 37269836800,
+        "dominant_bound": "link",
+        "seconds_floors": {
+          "ssd": 21.267418453333335,
+          "link": 46.587296,
+          "compute_memory": 1.1196507392,
+          "compute": 0.0074870423552
+        },
+        "seconds_per_token_floor": 46.587296,
+        "tokens_per_second_ceiling": 0.021465079235334885,
+        "seconds_per_token_nonoverlap": 68.98185223488854,
+        "status": "analytical_only"
+      },
+      "actual_host_available_bytes": 8854269952,
+      "required_compute_bytes": 46516436992,
+      "notes": "No real 70B weights configured. This is analytical only; no process started. Even if the modeled scenario fits, it is not hardware proof. The prompt is recorded but not sent to a model."
+    }
+  },
+  {
+    "id": 2,
+    "created": "2026-12-26T18:55:01.886878+00:00",
+    "model": "qwen",
+    "prompt": "What is the capital of Japan? Reply with only city.",
+    "status": "success",
+    "result": {
+      "status": "success",
+      "kind": "actual",
+      "model": "Qwen2.5 0.5B Instruct",
+      "rows": [
+        {
+          "label": "Q8_0",
+          "output": "Tokyo [end of text]",
+          "peak_rss_mib": 718.0234375,
+          "tokens_per_second": 10.59,
+          "wall_seconds": 1.9266897729999073,
+          "model_bytes": 675710816,
+          "timing_lines": [
+            "0.01.810.338 I common_perf_print:        load time =     363.29 ms",
+            "0.01.810.339 I common_perf_print: prompt eval time =     607.99 ms /    31 tokens (   19.61 ms per token,    50.99 tokens per second)",
+            "0.01.810.340 I common_perf_print:        eval time =     188.81 ms /     2 runs   (   94.41 ms per token,    10.59 tokens per second)"
+          ]
+        },
+        {
+          "label": "Q4_K_M",
+          "output": "Tokyo [end of text]",
+          "peak_rss_mib": 570.640625,
+          "tokens_per_second": 15.03,
+          "wall_seconds": 2.151032761000124,
+          "model_bytes": 491400032,
+          "timing_lines": [
+            "0.02.058.647 I common_perf_print:        load time =     619.56 ms",
+            "0.02.058.648 I common_perf_print: prompt eval time =     418.93 ms /    31 tokens (   13.51 ms per token,    74.00 tokens per second)",
+            "0.02.058.649 I common_perf_print:        eval time =     133.11 ms /     2 runs   (   66.55 ms per token,    15.03 tokens per second)"
+          ]
+        }
+      ],
+      "identical": true,
+      "rss_saving_pct": 20.52618407738257,
+      "notes": "Upstream Qwen and llama.cpp quantization, not a VegaCore improvement. One CPU thread; 512 context."
+    }
+  },
+  {
+    "id": 1,
+    "created": "2026-12-26T18:54:55.493125+00:00",
+    "model": "tiny",
+    "prompt": "Once upon a time, a curious red fox found a bell.",
+    "status": "success",
+    "result": {
+      "status": "success",
+      "kind": "actual",
+      "model": "TinyStories 42M",
+      "rows": [
+        {
+          "label": "native_q8",
+          "output": "Once upon a time, a curious red fox found a bell. The fox liked the bell very much. He wanted to play with it. So,\n",
+          "peak_rss_mib": 111.27734375,
+          "tokens_per_second": 34.831461,
+          "output_sha256": "08f0771537e4c96440cbde2e6d0632a22b908c657a40896db0b546e0155c54f8"
+        },
+        {
+          "label": "vegacore_lazy_q8",
+          "output": "Once upon a time, a curious red fox found a bell. The fox liked the bell very much. He wanted to play with it. So,\n",
+          "peak_rss_mib": 48.77734375,
+          "tokens_per_second": 84.699454,
+          "output_sha256": "08f0771537e4c96440cbde2e6d0632a22b908c657a40896db0b546e0155c54f8"
+        }
+      ],
+      "identical": true,
+      "rss_saving_pct": 56.16597044265805,
+      "wall_seconds": 7.409414626999933,
+      "notes": "Actual identical-weight comparison; greedy text continuation, not an instruction chatbot. Total wall time includes preparation."
+    }
+  }
+]

@@ -3,6 +3,10 @@
 **Goal:** Investigate whether a compact external AI inference accelerator could reduce
 the memory, cost and power required for useful generative workloads on ordinary laptops.
 
+## Interactive dashboard — software demo
+
+[Open the local workbench instructions](dashboard/README.md). Submit real TinyStories or Qwen prompts, compare peak memory and native decode rates, save runs in SQLite, and try a safe 70B analytical preflight. The dashboard never claims a physical chip or launches 70B without weights. [HTTP integration evidence](dashboard/demo-evidence.json) records synthetic test prompts and outputs.
+
 ## Status: Stage 6 real small-model baseline (software research, not a chip)
 
 [Stage 6 small instruction model](benchmarks/STAGE6.md): official Qwen 0.5B Q8/Q4 on a mature native CPU runtime. Q4 had 20.5% lower peak RSS and 6/6 matching smoke answers; measured ~11.25 tokens/sec vs 9.95 Q8. Existing quantization, not a VegaCore-specific speedup. Same-model loading comparison shows no material peak RSS gain, and stronger hardware-kernel differentiation is needed.

@@ -3,10 +3,12 @@
 **Goal:** Investigate whether a compact external AI inference accelerator could reduce
 the memory, cost and power required for useful generative workloads on ordinary laptops.
 
-## Status: Stage 0, analytical simulator (not a chip)
+## Status: Stage 1 CPU benchmark; Stage 0 analytical simulator (not a chip)
 
-The prototype models parameter storage, a simplified attention workspace, compute and
-data transfer. It has not generated a video, loaded a model or measured physical
+[Stage 1 benchmark](benchmarks/README.md): real TinyStories 15M model tested across FP32, FP16, INT8 and packed INT4 storage, cross-checked against upstream C inference. No video or accelerator benchmark yet.
+
+The Stage 0 simulator models parameter storage, a simplified attention workspace, compute and
+data transfer. Stage 0 did not generate a video, load a model or measure physical
 hardware. Its estimates are not evidence of superiority over a GPU, FPGA, or existing
 NPU. All values in the example are explicitly hypothetical; the 5-billion parameter
 scenario is an illustrative transformer workload, not an implementation or precise

@@ -1,0 +1,107 @@
+{
+  "model": "karpathy/tinyllamas stories15M.bin",
+  "revision": "58e1696980dcbdf80b2dfe876819104a174f5e78",
+  "sha256": "cd590644d963867a2b6e5a1107f51fad663c41d79c149fbecbbb1f95fa81f49a",
+  "token_ids": [
+    1,
+    9038,
+    2501,
+    263,
+    1234,
+    29889,
+    450,
+    350,
+    278,
+    727,
+    526,
+    29889
+  ],
+  "iterations": 3,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "blas_threads": 1
+  },
+  "modes": [
+    {
+      "bits": 32,
+      "model_storage_bytes": 60766848,
+      "kv_cache_bytes": 3538944,
+      "peak_process_rss_kib": 164920,
+      "preload_peak_rss_kib": 83956,
+      "load_seconds": 0.04146832200001427,
+      "repeat_seconds": [
+        0.3590155289999757,
+        0.33833940899995696,
+        0.3737967600000047
+      ],
+      "median_ms_per_token": 29.917960749997974,
+      "tokens_per_second": 33.424738014607755,
+      "top1_agreement": 1.0,
+      "mean_kl": 0.0,
+      "logits_rmse": 0.0
+    },
+    {
+      "bits": 16,
+      "model_storage_bytes": 30390912,
+      "kv_cache_bytes": 3538944,
+      "peak_process_rss_kib": 113824,
+      "preload_peak_rss_kib": 83960,
+      "load_seconds": 0.12336089799998717,
+      "repeat_seconds": [
+        0.5984244599999897,
+        0.6682487260000016,
+        0.6982848650000051
+      ],
+      "median_ms_per_token": 55.687393833333466,
+      "tokens_per_second": 17.95738552593959,
+      "top1_agreement": 1.0,
+      "mean_kl": 1.1239065665462431e-06,
+      "logits_rmse": 0.0031642487702250644
+    },
+    {
+      "bits": 8,
+      "model_storage_bytes": 15402368,
+      "kv_cache_bytes": 3538944,
+      "peak_process_rss_kib": 133100,
+      "preload_peak_rss_kib": 83960,
+      "load_seconds": 0.10520959600000879,
+      "repeat_seconds": [
+        0.15561918800000285,
+        0.17726145200003884,
+        0.18679477000000588
+      ],
+      "median_ms_per_token": 14.771787666669903,
+      "tokens_per_second": 67.69661347463955,
+      "top1_agreement": 1.0,
+      "mean_kl": 0.0024015015996427572,
+      "logits_rmse": 0.14900909675468615
+    },
+    {
+      "bits": 4,
+      "model_storage_bytes": 7808384,
+      "kv_cache_bytes": 3538944,
+      "peak_process_rss_kib": 133104,
+      "preload_peak_rss_kib": 83960,
+      "load_seconds": 0.12807295400000385,
+      "repeat_seconds": [
+        3.3329829940000195,
+        3.045716373999994,
+        3.132904494999991
+      ],
+      "median_ms_per_token": 261.0753745833326,
+      "tokens_per_second": 3.8303114631012822,
+      "top1_agreement": 0.5833333333333334,
+      "mean_kl": 0.8477040401071309,
+      "logits_rmse": 2.158459636541064
+    }
+  ],
+  "limitations": "Tiny language model, fixed token-id probe, CPU NumPy FP32 compute including block dequantization; no video, hardware, energy or natural-language evaluation. Peak process RSS includes model load and quantization temporaries.",
+  "upstream_c_reference": {
+    "top1_agreement": 1.0,
+    "mean_kl": 5.118486566790168e-12,
+    "logits_rmse": 7.344223335321023e-06
+  }
+}

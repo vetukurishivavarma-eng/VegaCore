@@ -3,7 +3,9 @@
 **Goal:** Investigate whether a compact external AI inference accelerator could reduce
 the memory, cost and power required for useful generative workloads on ordinary laptops.
 
-## Status: Stage 5 analytical 70B feasibility (software research, not a chip)
+## Status: Stage 6 real small-model baseline (software research, not a chip)
+
+[Stage 6 small instruction model](benchmarks/STAGE6.md): official Qwen 0.5B Q8/Q4 on a mature native CPU runtime. Q4 had 20.5% lower peak RSS and 6/6 matching smoke answers; measured ~11.25 tokens/sec vs 9.95 Q8. Existing quantization, not a VegaCore-specific speedup. Same-model loading comparison shows no material peak RSS gain, and stronger hardware-kernel differentiation is needed.
 
 [Stage 5 70B feasibility](benchmarks/STAGE5.md): 171 modeled scenarios using a dense 70.55B architecture. With an 8 GiB laptop and hypothetical 8 GiB USB accelerator, Q4 is not resident and has an optimistic 46.59 s/token floor at 0.8 GB/s. Stage 4 embedding optimization does not eliminate model weight storage. These are analytical estimates, not actual 70B inference.
 

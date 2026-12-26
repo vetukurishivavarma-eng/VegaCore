@@ -1,0 +1,512 @@
+{
+  "stage": 6,
+  "classification": "actual CPU inference; not VegaCore silicon or physical USB",
+  "model": "Qwen2.5-0.5B-Instruct official GGUF",
+  "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "runtime": "version: 1.2.0-dev (build 13368, commit 7b923e60a)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "model_files": {
+    "Q8_0": {
+      "bytes": 675710816,
+      "sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e"
+    },
+    "Q4_K_M": {
+      "bytes": 491400032,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+    }
+  },
+  "context": 512,
+  "threads": 1,
+  "max_generation_tokens": 24,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "tasks": [
+    {
+      "id": "arithmetic",
+      "prompt": "What is 17 + 25? Reply with only the number.",
+      "answer_regex": "^\\s*42\\b"
+    },
+    {
+      "id": "capital",
+      "prompt": "What is the capital of Japan? Reply with only the city name.",
+      "answer_regex": "^\\s*Tokyo\\b"
+    },
+    {
+      "id": "sort",
+      "prompt": "Sort these numbers in ascending order: 7, 2, 9, 1. Reply with just the comma-separated numbers.",
+      "answer_regex": "^\\s*1\\s*,\\s*2\\s*,\\s*7\\s*,\\s*9\\b"
+    },
+    {
+      "id": "extract",
+      "prompt": "The booking ID is VC-812 and the time is 9 AM. Return only the booking ID.",
+      "answer_regex": "^\\s*VC-812\\b"
+    },
+    {
+      "id": "conversion",
+      "prompt": "How many centimeters are in 2 meters? Reply with just the number.",
+      "answer_regex": "^\\s*200\\b"
+    },
+    {
+      "id": "backend",
+      "prompt": "What HTTP status code means Not Found? Reply with only the number.",
+      "answer_regex": "^\\s*404\\b"
+    }
+  ],
+  "runs": [
+    {
+      "seconds": 1.8641846900000019,
+      "peak_rss_kib_wait4": 735220,
+      "sampled_vmhwm_kib": 735484,
+      "task": "arithmetic",
+      "format": "Q8_0",
+      "correct": true,
+      "answer": "42 [end of text]",
+      "runtime_timing": [
+        "0.01.771.376 I common_perf_print:        load time =     443.62 ms",
+        "0.01.771.400 I common_perf_print: prompt eval time =     632.44 ms /    35 tokens (   18.07 ms per token,    55.34 tokens per second)",
+        "0.01.771.401 I common_perf_print:        eval time =     163.08 ms /     2 runs   (   81.54 ms per token,    12.26 tokens per second)",
+        "0.01.771.402 I common_perf_print:       total time =     798.34 ms /    37 tokens"
+      ]
+    },
+    {
+      "seconds": 1.837627681000015,
+      "peak_rss_kib_wait4": 584276,
+      "sampled_vmhwm_kib": 584412,
+      "task": "arithmetic",
+      "format": "Q4_K_M",
+      "correct": true,
+      "answer": "42 [end of text]",
+      "runtime_timing": [
+        "0.01.757.666 I common_perf_print:        load time =     451.36 ms",
+        "0.01.757.667 I common_perf_print: prompt eval time =     681.17 ms /    35 tokens (   19.46 ms per token,    51.38 tokens per second)",
+        "0.01.757.668 I common_perf_print:        eval time =     137.47 ms /     2 runs   (   68.73 ms per token,    14.55 tokens per second)",
+        "0.01.757.669 I common_perf_print:       total time =     821.12 ms /    37 tokens"
+      ]
+    },
+    {
+      "seconds": 1.7724845479999942,
+      "peak_rss_kib_wait4": 584292,
+      "sampled_vmhwm_kib": 584416,
+      "task": "capital",
+      "format": "Q4_K_M",
+      "correct": true,
+      "answer": "Tokyo [end of text]",
+      "runtime_timing": [
+        "0.01.692.212 I common_perf_print:        load time =     418.99 ms",
+        "0.01.692.213 I common_perf_print: prompt eval time =     554.27 ms /    33 tokens (   16.80 ms per token,    59.54 tokens per second)",
+        "0.01.692.215 I common_perf_print:        eval time =     144.96 ms /     2 runs   (   72.48 ms per token,    13.80 tokens per second)",
+        "0.01.692.215 I common_perf_print:       total time =     702.34 ms /    35 tokens"
+      ]
+    },
+    {
+      "seconds": 1.9771790669999803,
+      "peak_rss_kib_wait4": 735232,
+      "sampled_vmhwm_kib": 735416,
+      "task": "capital",
+      "format": "Q8_0",
+      "correct": true,
+      "answer": "Tokyo [end of text]",
+      "runtime_timing": [
+        "0.01.871.282 I common_perf_print:        load time =     447.30 ms",
+        "0.01.871.283 I common_perf_print: prompt eval time =     598.88 ms /    33 tokens (   18.15 ms per token,    55.10 tokens per second)",
+        "0.01.871.285 I common_perf_print:        eval time =     200.28 ms /     2 runs   (  100.14 ms per token,     9.99 tokens per second)",
+        "0.01.871.285 I common_perf_print:       total time =     801.94 ms /    35 tokens"
+      ]
+    },
+    {
+      "seconds": 2.741123829000003,
+      "peak_rss_kib_wait4": 736220,
+      "sampled_vmhwm_kib": 736336,
+      "task": "sort",
+      "format": "Q8_0",
+      "correct": true,
+      "answer": "1, 2, 7, 9 [end of text]",
+      "runtime_timing": [
+        "0.02.652.144 I common_perf_print:        load time =     414.37 ms",
+        "0.02.652.145 I common_perf_print: prompt eval time =     809.94 ms /    46 tokens (   17.61 ms per token,    56.79 tokens per second)",
+        "0.02.652.147 I common_perf_print:        eval time =     981.84 ms /    10 runs   (   98.18 ms per token,    10.18 tokens per second)",
+        "0.02.652.147 I common_perf_print:       total time =    1800.10 ms /    56 tokens"
+      ]
+    },
+    {
+      "seconds": 2.6530358320000005,
+      "peak_rss_kib_wait4": 584824,
+      "sampled_vmhwm_kib": 585132,
+      "task": "sort",
+      "format": "Q4_K_M",
+      "correct": true,
+      "answer": "1, 2, 7, 9 [end of text]",
+      "runtime_timing": [
+        "0.02.564.916 I common_perf_print:        load time =     398.94 ms",
+        "0.02.564.918 I common_perf_print: prompt eval time =     799.92 ms /    46 tokens (   17.39 ms per token,    57.51 tokens per second)",
+        "0.02.564.919 I common_perf_print:        eval time =     840.77 ms /    10 runs   (   84.08 ms per token,    11.89 tokens per second)",
+        "0.02.564.920 I common_perf_print:       total time =    1653.11 ms /    56 tokens"
+      ]
+    },
+    {
+      "seconds": 2.2409443469999815,
+      "peak_rss_kib_wait4": 584664,
+      "sampled_vmhwm_kib": 584952,
+      "task": "extract",
+      "format": "Q4_K_M",
+      "correct": true,
+      "answer": "VC-812 [end of text]",
+      "runtime_timing": [
+        "0.02.141.430 I common_perf_print:        load time =     416.50 ms",
+        "0.02.141.432 I common_perf_print: prompt eval time =     783.55 ms /    42 tokens (   18.66 ms per token,    53.60 tokens per second)",
+        "0.02.141.434 I common_perf_print:        eval time =     449.40 ms /     5 runs   (   89.88 ms per token,    11.13 tokens per second)",
+        "0.02.141.434 I common_perf_print:       total time =    1241.13 ms /    47 tokens"
+      ]
+    },
+    {
+      "seconds": 2.2051020289999883,
+      "peak_rss_kib_wait4": 735852,
+      "sampled_vmhwm_kib": 736076,
+      "task": "extract",
+      "format": "Q8_0",
+      "correct": true,
+      "answer": "VC-812 [end of text]",
+      "runtime_timing": [
+        "0.02.109.774 I common_perf_print:        load time =     388.26 ms",
+        "0.02.109.775 I common_perf_print: prompt eval time =     730.29 ms /    42 tokens (   17.39 ms per token,    57.51 tokens per second)",
+        "0.02.109.776 I common_perf_print:        eval time =     473.99 ms /     5 runs   (   94.80 ms per token,    10.55 tokens per second)",
+        "0.02.109.777 I common_perf_print:       total time =    1209.84 ms /    47 tokens"
+      ]
+    },
+    {
+      "seconds": 2.0423097389999896,
+      "peak_rss_kib_wait4": 735216,
+      "sampled_vmhwm_kib": 735416,
+      "task": "conversion",
+      "format": "Q8_0",
+      "correct": true,
+      "answer": "200 [end of text]",
+      "runtime_timing": [
+        "0.01.895.404 I common_perf_print:        load time =     402.09 ms",
+        "0.01.895.405 I common_perf_print: prompt eval time =     672.34 ms /    35 tokens (   19.21 ms per token,    52.06 tokens per second)",
+        "0.01.895.406 I common_perf_print:        eval time =     332.15 ms /     3 runs   (  110.72 ms per token,     9.03 tokens per second)",
+        "0.01.895.407 I common_perf_print:       total time =    1009.89 ms /    38 tokens"
+      ]
+    },
+    {
+      "seconds": 2.030931783999989,
+      "peak_rss_kib_wait4": 584316,
+      "sampled_vmhwm_kib": 584564,
+      "task": "conversion",
+      "format": "Q4_K_M",
+      "correct": true,
+      "answer": "200 [end of text]",
+      "runtime_timing": [
+        "0.01.948.957 I common_perf_print:        load time =     483.22 ms",
+        "0.01.948.959 I common_perf_print: prompt eval time =     648.22 ms /    35 tokens (   18.52 ms per token,    53.99 tokens per second)",
+        "0.01.948.960 I common_perf_print:        eval time =     262.53 ms /     3 runs   (   87.51 ms per token,    11.43 tokens per second)",
+        "0.01.948.961 I common_perf_print:       total time =     913.47 ms /    38 tokens"
+      ]
+    },
+    {
+      "seconds": 1.841044003999997,
+      "peak_rss_kib_wait4": 584120,
+      "sampled_vmhwm_kib": 584432,
+      "task": "backend",
+      "format": "Q4_K_M",
+      "correct": true,
+      "answer": "404 [end of text]",
+      "runtime_timing": [
+        "0.01.737.145 I common_perf_print:        load time =     391.17 ms",
+        "0.01.737.146 I common_perf_print: prompt eval time =     620.58 ms /    33 tokens (   18.81 ms per token,    53.18 tokens per second)",
+        "0.01.737.147 I common_perf_print:        eval time =     278.74 ms /     3 runs   (   92.91 ms per token,    10.76 tokens per second)",
+        "0.01.737.148 I common_perf_print:       total time =     904.21 ms /    36 tokens"
+      ]
+    },
+    {
+      "seconds": 2.0590891189999923,
+      "peak_rss_kib_wait4": 735352,
+      "sampled_vmhwm_kib": 735472,
+      "task": "backend",
+      "format": "Q8_0",
+      "correct": true,
+      "answer": "404 [end of text]",
+      "runtime_timing": [
+        "0.01.970.396 I common_perf_print:        load time =     451.43 ms",
+        "0.01.970.397 I common_perf_print: prompt eval time =     717.68 ms /    33 tokens (   21.75 ms per token,    45.98 tokens per second)",
+        "0.01.970.398 I common_perf_print:        eval time =     308.39 ms /     3 runs   (  102.80 ms per token,     9.73 tokens per second)",
+        "0.01.970.399 I common_perf_print:       total time =    1030.27 ms /    36 tokens"
+      ]
+    }
+  ],
+  "load_comparison": [
+    {
+      "mode": "mmap",
+      "seconds": 3.5458486679999908,
+      "peak_rss_kib_wait4": 734936,
+      "sampled_vmhwm_kib": 735136,
+      "answer": "A database index is a data structure in a database that helps to speed up query execution by providing a fast lookup of data",
+      "runtime_timing": [
+        "0.03.449.904 I common_perf_print:        load time =     402.20 ms",
+        "0.03.449.906 I common_perf_print: prompt eval time =     573.76 ms /    31 tokens (   18.51 ms per token,    54.03 tokens per second)",
+        "0.03.449.907 I common_perf_print:        eval time =    1967.48 ms /    23 runs   (   85.54 ms per token,    11.69 tokens per second)",
+        "0.03.449.911 I common_perf_print:       total time =    2559.78 ms /    54 tokens"
+      ]
+    },
+    {
+      "mode": "none",
+      "seconds": 3.9801378810000188,
+      "peak_rss_kib_wait4": 734888,
+      "sampled_vmhwm_kib": 735152,
+      "answer": "A database index is a data structure in a database that helps to speed up query execution by providing a fast lookup of data",
+      "runtime_timing": [
+        "0.03.865.065 I common_perf_print:        load time =    1030.35 ms",
+        "0.03.865.067 I common_perf_print: prompt eval time =     497.05 ms /    31 tokens (   16.03 ms per token,    62.37 tokens per second)",
+        "0.03.865.068 I common_perf_print:        eval time =    1844.26 ms /    23 runs   (   80.19 ms per token,    12.47 tokens per second)",
+        "0.03.865.068 I common_perf_print:       total time =    2357.80 ms /    54 tokens"
+      ]
+    },
+    {
+      "mode": "none",
+      "seconds": 3.983770217,
+      "peak_rss_kib_wait4": 734932,
+      "sampled_vmhwm_kib": 735368,
+      "answer": "A database index is a data structure in a database that helps to speed up query execution by providing a fast lookup of data",
+      "runtime_timing": [
+        "0.03.857.112 I common_perf_print:        load time =    1113.61 ms",
+        "0.03.857.141 I common_perf_print: prompt eval time =     425.88 ms /    31 tokens (   13.74 ms per token,    72.79 tokens per second)",
+        "0.03.857.143 I common_perf_print:        eval time =    1771.68 ms /    23 runs   (   77.03 ms per token,    12.98 tokens per second)",
+        "0.03.857.146 I common_perf_print:       total time =    2212.95 ms /    54 tokens"
+      ]
+    },
+    {
+      "mode": "mmap",
+      "seconds": 4.448126078000001,
+      "peak_rss_kib_wait4": 734908,
+      "sampled_vmhwm_kib": 735040,
+      "answer": "A database index is a data structure in a database that helps to speed up query execution by providing a fast lookup of data",
+      "runtime_timing": [
+        "0.04.269.778 I common_perf_print:        load time =     510.29 ms",
+        "0.04.269.779 I common_perf_print: prompt eval time =     799.47 ms /    31 tokens (   25.79 ms per token,    38.78 tokens per second)",
+        "0.04.269.780 I common_perf_print:        eval time =    2471.99 ms /    23 runs   (  107.48 ms per token,     9.30 tokens per second)",
+        "0.04.269.781 I common_perf_print:       total time =    3298.18 ms /    54 tokens"
+      ]
+    }
+  ],
+  "fixed_workload_bench": [
+    {
+      "build_commit": "7b923e60a",
+      "build_number": 13368,
+      "cpu_info": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "gpu_info": "",
+      "backends": "CPU",
+      "model_filename": "q8.gguf",
+      "model_type": "qwen2 1B Q8_0",
+      "model_size": 669763072,
+      "model_n_params": 630167424,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 1,
+      "cpu_mask": "0x0",
+      "cpu_strict": false,
+      "poll": 50,
+      "type_k": "f16",
+      "type_v": "f16",
+      "n_gpu_layers": 0,
+      "n_cpu_moe": 0,
+      "split_mode": "layer",
+      "main_gpu": 0,
+      "no_kv_offload": false,
+      "flash_attn": -1,
+      "devices": "auto",
+      "tensor_split": "0.00",
+      "tensor_buft_overrides": "none",
+      "load_mode": "mmap",
+      "lazy_mode": "auto",
+      "embeddings": false,
+      "no_op_offload": 0,
+      "no_host": false,
+      "repack": true,
+      "fit_target": 0,
+      "fit_min_ctx": 0,
+      "n_prompt": 64,
+      "n_gen": 0,
+      "n_depth": 0,
+      "test_time": "2026-12-26T16:22:28Z",
+      "avg_ns": 1053196564,
+      "stddev_ns": 4294512,
+      "avg_ts": 60.767889,
+      "stddev_ts": 0.247787,
+      "samples_ns": [
+        1056233243,
+        1050159885
+      ],
+      "samples_ts": [
+        60.5927,
+        60.9431
+      ]
+    },
+    {
+      "build_commit": "7b923e60a",
+      "build_number": 13368,
+      "cpu_info": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "gpu_info": "",
+      "backends": "CPU",
+      "model_filename": "q8.gguf",
+      "model_type": "qwen2 1B Q8_0",
+      "model_size": 669763072,
+      "model_n_params": 630167424,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 1,
+      "cpu_mask": "0x0",
+      "cpu_strict": false,
+      "poll": 50,
+      "type_k": "f16",
+      "type_v": "f16",
+      "n_gpu_layers": 0,
+      "n_cpu_moe": 0,
+      "split_mode": "layer",
+      "main_gpu": 0,
+      "no_kv_offload": false,
+      "flash_attn": -1,
+      "devices": "auto",
+      "tensor_split": "0.00",
+      "tensor_buft_overrides": "none",
+      "load_mode": "mmap",
+      "lazy_mode": "auto",
+      "embeddings": false,
+      "no_op_offload": 0,
+      "no_host": false,
+      "repack": true,
+      "fit_target": 0,
+      "fit_min_ctx": 0,
+      "n_prompt": 0,
+      "n_gen": 32,
+      "n_depth": 0,
+      "test_time": "2026-12-26T16:22:31Z",
+      "avg_ns": 3215805707,
+      "stddev_ns": 69818508,
+      "avg_ts": 9.953196,
+      "stddev_ts": 0.216094,
+      "samples_ns": [
+        3265174816,
+        3166436599
+      ],
+      "samples_ts": [
+        9.80039,
+        10.106
+      ]
+    },
+    {
+      "build_commit": "7b923e60a",
+      "build_number": 13368,
+      "cpu_info": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "gpu_info": "",
+      "backends": "CPU",
+      "model_filename": "q4.gguf",
+      "model_type": "qwen2 1B Q4_K - Medium",
+      "model_size": 485452288,
+      "model_n_params": 630167424,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 1,
+      "cpu_mask": "0x0",
+      "cpu_strict": false,
+      "poll": 50,
+      "type_k": "f16",
+      "type_v": "f16",
+      "n_gpu_layers": 0,
+      "n_cpu_moe": 0,
+      "split_mode": "layer",
+      "main_gpu": 0,
+      "no_kv_offload": false,
+      "flash_attn": -1,
+      "devices": "auto",
+      "tensor_split": "0.00",
+      "tensor_buft_overrides": "none",
+      "load_mode": "mmap",
+      "lazy_mode": "auto",
+      "embeddings": false,
+      "no_op_offload": 0,
+      "no_host": false,
+      "repack": true,
+      "fit_target": 0,
+      "fit_min_ctx": 0,
+      "n_prompt": 64,
+      "n_gen": 0,
+      "n_depth": 0,
+      "test_time": "2026-12-26T16:22:38Z",
+      "avg_ns": 1037199097,
+      "stddev_ns": 2228389,
+      "avg_ts": 61.704785,
+      "stddev_ts": 0.132543,
+      "samples_ns": [
+        1038774478,
+        1035623717
+      ],
+      "samples_ts": [
+        61.6111,
+        61.7985
+      ]
+    },
+    {
+      "build_commit": "7b923e60a",
+      "build_number": 13368,
+      "cpu_info": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "gpu_info": "",
+      "backends": "CPU",
+      "model_filename": "q4.gguf",
+      "model_type": "qwen2 1B Q4_K - Medium",
+      "model_size": 485452288,
+      "model_n_params": 630167424,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 1,
+      "cpu_mask": "0x0",
+      "cpu_strict": false,
+      "poll": 50,
+      "type_k": "f16",
+      "type_v": "f16",
+      "n_gpu_layers": 0,
+      "n_cpu_moe": 0,
+      "split_mode": "layer",
+      "main_gpu": 0,
+      "no_kv_offload": false,
+      "flash_attn": -1,
+      "devices": "auto",
+      "tensor_split": "0.00",
+      "tensor_buft_overrides": "none",
+      "load_mode": "mmap",
+      "lazy_mode": "auto",
+      "embeddings": false,
+      "no_op_offload": 0,
+      "no_host": false,
+      "repack": true,
+      "fit_target": 0,
+      "fit_min_ctx": 0,
+      "n_prompt": 0,
+      "n_gen": 32,
+      "n_depth": 0,
+      "test_time": "2026-12-26T16:22:42Z",
+      "avg_ns": 2845286707,
+      "stddev_ns": 56157120,
+      "avg_ts": 11.248861,
+      "stddev_ts": 0.222018,
+      "samples_ns": [
+        2884995788,
+        2805577626
+      ],
+      "samples_ts": [
+        11.0919,
+        11.4059
+      ]
+    }
+  ],
+  "runtime_archive_sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83",
+  "transfer_illustration": {
+    "Q8_0": {
+      "full_file_GB": 0.675710816,
+      "one_time_seconds_at_0_8GBps": 0.84463852,
+      "full_file_stream_tokens_per_second_ceiling": 1.1839384261091952
+    },
+    "Q4_K_M": {
+      "full_file_GB": 0.491400032,
+      "one_time_seconds_at_0_8GBps": 0.61425004,
+      "full_file_stream_tokens_per_second_ceiling": 1.6280015219860628
+    }
+  }
+}

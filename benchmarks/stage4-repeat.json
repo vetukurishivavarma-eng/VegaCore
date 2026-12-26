@@ -1,0 +1,69 @@
+{
+  "order": [
+    "vegacore_lazy_q8",
+    "native_q8"
+  ],
+  "primary_sha256": "fb14388b88e46d0d49da55d0aba84e0ee419a01ea1628394363477b1913400b1",
+  "selected_indices": [
+    1460,
+    2544,
+    3212,
+    3597,
+    5245,
+    6656,
+    9819,
+    12399,
+    13296,
+    14102,
+    15152,
+    17067,
+    19667,
+    19729,
+    21214,
+    21318
+  ],
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-D_GNU_SOURCE"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "repeats": 2,
+  "modes": {
+    "vegacore_lazy_q8": {
+      "stories": 16,
+      "predictions": 768,
+      "load_seconds": 0.018404894,
+      "peak_rss_kib": 50476,
+      "forward_seconds": [
+        10.467750742,
+        8.468241928
+      ],
+      "logits_sha256": "a8e171a9567c14c2b70e542988579c7058765b9ec8ba6840a05c30c7f7f54996",
+      "targets_sha256": "535d0a3d5220e56f7e2d73276f0eb8e766a86b3b1c9f3fcf11c8c1e3dde08765",
+      "checkpoint_sha256": "f174cd26c94947aad135f3183079eb82d85543ea7f8b2043dee97f5b9ecca35d",
+      "tokens_per_second": 81.11536726740823
+    },
+    "native_q8": {
+      "stories": 16,
+      "predictions": 768,
+      "load_seconds": 0.138537058,
+      "peak_rss_kib": 114480,
+      "forward_seconds": [
+        8.759554965,
+        11.197017633
+      ],
+      "logits_sha256": "a8e171a9567c14c2b70e542988579c7058765b9ec8ba6840a05c30c7f7f54996",
+      "targets_sha256": "535d0a3d5220e56f7e2d73276f0eb8e766a86b3b1c9f3fcf11c8c1e3dde08765",
+      "checkpoint_sha256": "f174cd26c94947aad135f3183079eb82d85543ea7f8b2043dee97f5b9ecca35d",
+      "tokens_per_second": 76.96712411197974
+    }
+  },
+  "scores": {
+    "bit_exact_vs_native_q8": true,
+    "rss_reduction": 0.5590845562543676,
+    "speed_ratio": 1.0538962992743914,
+    "pass": true
+  }
+}

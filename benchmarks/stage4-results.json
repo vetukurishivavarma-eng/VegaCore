@@ -1,0 +1,115 @@
+{
+  "model": "TinyStories 42M",
+  "checkpoint_revision": "58e1696980dcbdf80b2dfe876819104a174f5e78",
+  "upstream_revision": "350e04fe35433e6d2941dce5a1f53308f87058eb",
+  "source_sha256": {
+    "run.c": "9c4f2d5c6ae01b71726d1cc37530d71e60bff0ec7cc012565f16a43c1ca658bd",
+    "runq.c": "ba9cc681afca79f994f815dfeffc4a61c5b3ca8c5d4d4dcb75c8d375856ba548"
+  },
+  "tokenizer_sha256": "50a52ef822ee9e83de5ce9d0be0a025a773d019437f58b5ff9dcafb063ece361",
+  "corpus_sha256": "94e431816c4cce81ff71e4408ff8d3bda9a42e8d2663986697c3954288cb38b4",
+  "corpus_revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "seed": 20261226,
+  "eligible_stories": 21989,
+  "selected_indices": [
+    1460,
+    2544,
+    3212,
+    3597,
+    5245,
+    6656,
+    9819,
+    12399,
+    13296,
+    14102,
+    15152,
+    17067,
+    19667,
+    19729,
+    21214,
+    21318
+  ],
+  "selected_text_sha256": "2afc298279adeb40d230e1c7ec5235a127659eeb6b6e8b2fbc6bf9ed19b2c243",
+  "group_size": 32,
+  "repeats": 2,
+  "max_predictions_per_story": 48,
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-D_GNU_SOURCE"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "rss_method": "Linux /proc/self/status VmHWM; current executable address space; read inside each C child after inference",
+  "gates": {
+    "min_rss_reduction_vs_native_q8": 0.25,
+    "min_speed_ratio_vs_native_q8": 0.9,
+    "require_bit_exact_logits_vs_native_q8": true
+  },
+  "modes": {
+    "fp32": {
+      "stories": 16,
+      "predictions": 768,
+      "load_seconds": 0.002384575,
+      "peak_rss_kib": 167696,
+      "forward_seconds": [
+        39.956223562,
+        35.946141329
+      ],
+      "checkpoint_bytes": 167020572,
+      "checkpoint_sha256": "9f65a1000e17d0bc167dd6332e0ce5119a0222a3d920cead5bce413bfab2ee7b",
+      "engine_sha256": "9c4f2d5c6ae01b71726d1cc37530d71e60bff0ec7cc012565f16a43c1ca658bd",
+      "logits_sha256": "36f2d1b3bab5d3d0d9daf6841568e01a7bfb0026e245828987e71cf07b0155ce",
+      "targets_sha256": "535d0a3d5220e56f7e2d73276f0eb8e766a86b3b1c9f3fcf11c8c1e3dde08765",
+      "tokens_per_second": 20.236523620914596
+    },
+    "native_q8": {
+      "stories": 16,
+      "predictions": 768,
+      "load_seconds": 0.137177962,
+      "peak_rss_kib": 114480,
+      "forward_seconds": [
+        10.986359462,
+        10.416213027
+      ],
+      "checkpoint_bytes": 46926080,
+      "checkpoint_sha256": "f174cd26c94947aad135f3183079eb82d85543ea7f8b2043dee97f5b9ecca35d",
+      "engine_sha256": "ba9cc681afca79f994f815dfeffc4a61c5b3ca8c5d4d4dcb75c8d375856ba548",
+      "logits_sha256": "a8e171a9567c14c2b70e542988579c7058765b9ec8ba6840a05c30c7f7f54996",
+      "targets_sha256": "535d0a3d5220e56f7e2d73276f0eb8e766a86b3b1c9f3fcf11c8c1e3dde08765",
+      "tokens_per_second": 71.76707383140217
+    },
+    "vegacore_lazy_q8": {
+      "stories": 16,
+      "predictions": 768,
+      "load_seconds": 0.003096627,
+      "peak_rss_kib": 50480,
+      "forward_seconds": [
+        6.730121408,
+        7.439546578
+      ],
+      "checkpoint_bytes": 46926080,
+      "checkpoint_sha256": "f174cd26c94947aad135f3183079eb82d85543ea7f8b2043dee97f5b9ecca35d",
+      "engine_sha256": "fc8fcfbd16c5dab024ae9ccabcae55f6c7b54c19d70fc52260023ea5ba2114be",
+      "logits_sha256": "a8e171a9567c14c2b70e542988579c7058765b9ec8ba6840a05c30c7f7f54996",
+      "targets_sha256": "535d0a3d5220e56f7e2d73276f0eb8e766a86b3b1c9f3fcf11c8c1e3dde08765",
+      "tokens_per_second": 108.40056390295156
+    }
+  },
+  "scores": {
+    "top1_agreement": 0.9921875,
+    "mean_kl": 0.00045408895207324284,
+    "logits_rmse": 0.0889855406042691,
+    "fp32_ppl": 3.4811999457480787,
+    "q8_ppl": 3.4816361989357865,
+    "bit_exact_vs_native_q8": true,
+    "rss_reduction_vs_native_q8": 0.5590496156533893,
+    "rss_reduction_vs_fp32": 0.6989791050472283,
+    "speed_ratio_vs_native_q8": 1.5104498221233058,
+    "speed_ratio_vs_fp32": 5.356679137859369,
+    "file_reduction_vs_fp32": 0.7190401192016035,
+    "ppl_ratio": 1.0001253169006397,
+    "pass": true
+  },
+  "limitations": "Single cloud CPU, small English text model, fixed sampled public validation split, no video/USB/energy/hardware or mature runtime claim."
+}

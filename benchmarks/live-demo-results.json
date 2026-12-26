@@ -1,0 +1,23 @@
+{
+  "prompt": "Once upon a time, a little robot found a tiny red kite.",
+  "step_cap": 64,
+  "seed": 20261226,
+  "temperature": 0,
+  "modes": [
+    {
+      "mode": "native_q8",
+      "output": "Once upon a time, a little robot found a tiny red kite. The robot wanted to play with the kite, but it was too big. The robot felt sad.\nOne day, the robot met a big dog. The dog said, \"I can help you fly the kite.\" The robot was\n",
+      "output_sha256": "483a7f66d71b18e854cf7271fe3715b310bbc27e00ab61d295b69a0059125488",
+      "peak_rss_kib": 114996,
+      "upstream_reported_tokens_per_second": 60.928433
+    },
+    {
+      "mode": "vegacore_lazy_q8",
+      "output": "Once upon a time, a little robot found a tiny red kite. The robot wanted to play with the kite, but it was too big. The robot felt sad.\nOne day, the robot met a big dog. The dog said, \"I can help you fly the kite.\" The robot was\n",
+      "output_sha256": "483a7f66d71b18e854cf7271fe3715b310bbc27e00ab61d295b69a0059125488",
+      "peak_rss_kib": 50988,
+      "upstream_reported_tokens_per_second": 63.253012
+    }
+  ],
+  "identical_generated_bytes": true
+}

@@ -3,7 +3,11 @@
 **Goal:** Investigate whether a compact external AI inference accelerator could reduce
 the memory, cost and power required for useful generative workloads on ordinary laptops.
 
-## Status: Stage 3 native INT8 benchmark; Stage 0 analytical simulator (not a chip)
+## Status: Stage 4 measured memory optimization (software research, not a chip)
+
+[Stage 4 benchmark and live demo](benchmarks/STAGE4.md): remove the redundant FP32 embedding copy in the pinned native Q8 engine. Peak process RSS falls from 111.8 to 49.3 MiB (55.9% lower) with bit-for-bit identical logits on 768 predictions. Reverse-order replication confirms memory and exact output parity. Speed varies by run. No hardware or video capability is demonstrated.
+
+[Funding demo guide](demo/README.md) explains how to present live evidence and the next research gates.
 
 [Stage 3 benchmark](benchmarks/STAGE3.md): established native C Q8 runtime compared with FP32 on 768 sampled public validation predictions; 3.73x faster and 99.22% top-1 agreement on this CPU. This is a software baseline, not a new chip or video result.
 

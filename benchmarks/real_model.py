@@ -79,11 +79,11 @@ class Matrix:
 
 
 class Model:
-    def __init__(self, path, bits):
+    def __init__(self, path, bits, matrix_factory=None):
         with open(path, "rb") as f:
             d, h, l, nh, nk, vs, ctx = struct.unpack("<7i", f.read(28))
-        if (d,h,l,nh,nk,vs,ctx) != (288,768,6,6,6,32000,256):
-            raise ValueError("expected pinned 15M checkpoint shape")
+        if (d,h,l,nh,nk,vs,ctx) not in ((288,768,6,6,6,32000,256), (512,1376,8,8,8,32000,1024)):
+            raise ValueError("unsupported 15M/42M checkpoint shape")
         self.d, self.l, self.nh, self.hd, self.vs, self.ctx = d,l,nh,d//nh,vs,ctx
         data = np.memmap(path, mode="r", dtype="<f4", offset=28)
         offset = 0
@@ -94,7 +94,8 @@ class Model:
             offset += n
             return a
         def mat(shape):
-            return Matrix(take(shape), bits)
+            values = take(shape)
+            return Matrix(values, bits) if matrix_factory is None else matrix_factory(values, shape)
         def norms(shape):
             return np.array(take(shape), dtype=np.float32)
         def layers(shape):

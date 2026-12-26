@@ -1,0 +1,89 @@
+{
+  "model": "TinyStories 42M",
+  "model_revision": "58e1696980dcbdf80b2dfe876819104a174f5e78",
+  "corpus_revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "corpus_file": "TinyStories-valid.txt",
+  "corpus_sha256": "94e431816c4cce81ff71e4408ff8d3bda9a42e8d2663986697c3954288cb38b4",
+  "eligible_stories": 21989,
+  "seed": 20261226,
+  "selected_indices": [
+    1460,
+    2544,
+    3212,
+    3597,
+    5245,
+    6656,
+    9819,
+    12399,
+    13296,
+    14102,
+    15152,
+    17067,
+    19667,
+    19729,
+    21214,
+    21318
+  ],
+  "selected_text_sha256": "2afc298279adeb40d230e1c7ec5235a127659eeb6b6e8b2fbc6bf9ed19b2c243",
+  "max_predictions_per_story": 48,
+  "group_size": 32,
+  "source_sha256": {
+    "run.c": "9c4f2d5c6ae01b71726d1cc37530d71e60bff0ec7cc012565f16a43c1ca658bd",
+    "runq.c": "ba9cc681afca79f994f815dfeffc4a61c5b3ca8c5d4d4dcb75c8d375856ba548"
+  },
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "compiler_flags": [
+    "-O3",
+    "-march=native",
+    "-D_GNU_SOURCE"
+  ],
+  "repeats": 2,
+  "gates": {
+    "min_top1": 0.95,
+    "max_ppl_ratio": 1.05,
+    "min_file_saving": 0.7
+  },
+  "conversion_seconds": 0.4642335450000701,
+  "modes": [
+    {
+      "stories": 16,
+      "predictions": 768,
+      "load_seconds": 0.009680264,
+      "peak_rss_kib": 264892,
+      "forward_seconds": [
+        39.657429308,
+        40.004344685
+      ],
+      "mode": "fp32",
+      "checkpoint_bytes": 167020572,
+      "checkpoint_sha256": "9f65a1000e17d0bc167dd6332e0ce5119a0222a3d920cead5bce413bfab2ee7b",
+      "tokens_per_second": 19.281518889285227
+    },
+    {
+      "stories": 16,
+      "predictions": 768,
+      "load_seconds": 0.125399339,
+      "peak_rss_kib": 264892,
+      "forward_seconds": [
+        11.372894688,
+        10.006254195
+      ],
+      "mode": "q8",
+      "checkpoint_bytes": 46926080,
+      "checkpoint_sha256": "f174cd26c94947aad135f3183079eb82d85543ea7f8b2043dee97f5b9ecca35d",
+      "tokens_per_second": 71.845703886808
+    }
+  ],
+  "scores": {
+    "top1_agreement": 0.9921875,
+    "mean_kl": 0.00045408895207324284,
+    "logits_rmse": 0.0889855406042691,
+    "fp32_ppl": 3.4811999457480787,
+    "q8_ppl": 3.4816361989357865,
+    "ppl_ratio": 1.0001253169006397,
+    "file_saving": 0.7190401192016035,
+    "speed_ratio": 3.726143375910742,
+    "passes_quality_storage_gate": true
+  },
+  "limitations": "Small sampled public validation split; model training exclusion is not independently proven. CPU forward only, not end-to-end generation, hardware, USB or video."
+}

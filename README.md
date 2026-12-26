@@ -3,7 +3,9 @@
 **Goal:** Investigate whether a compact external AI inference accelerator could reduce
 the memory, cost and power required for useful generative workloads on ordinary laptops.
 
-## Status: Stage 2 CPU benchmark; Stage 0 analytical simulator (not a chip)
+## Status: Stage 3 native INT8 benchmark; Stage 0 analytical simulator (not a chip)
+
+[Stage 3 benchmark](benchmarks/STAGE3.md): established native C Q8 runtime compared with FP32 on 768 sampled public validation predictions; 3.73x faster and 99.22% top-1 agreement on this CPU. This is a software baseline, not a new chip or video result.
 
 [Stage 2 benchmark](benchmarks/STAGE2.md): real 42M model, six newly authored stories and five precision modes. INT8 retains high fidelity; all tested 4-bit modes miss the pre-set quality gate. No hardware or video demonstration.
 
